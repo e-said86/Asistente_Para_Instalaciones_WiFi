@@ -616,11 +616,10 @@ st.markdown(
        para mantener el contraste sobre la marca de agua.
        ======================================================== */
     .st-key-recommendation,
-    .st-key-mesh-recommendation,
-    .st-key-distribution-panel {{
-        background: rgba(16, 43, 74, 0.10) !important;
-        background-color: rgba(16, 43, 74, 0.10) !important;
-        border: 1px solid rgba(135, 195, 255, 0.40) !important;
+    .st-key-mesh-recommendation {{
+        background: rgba(16, 43, 74, 0.90) !important;
+        background-color: rgba(16, 43, 74, 0.90) !important;
+        border: 1px solid rgba(135, 195, 255, 0.99) !important;
         border-radius: 18px !important;
         padding: 1.25rem 1.35rem !important;
         opacity: 1 !important;
@@ -631,6 +630,19 @@ st.markdown(
         isolation: isolate !important;
     }}
 
+    .st-key-distribution-panel {{
+        background: rgba(16, 43, 74, 0.10) !important;
+        background-color: rgba(16, 43, 74, 0.10) !important;
+        border: 1px solid rgba(135, 195, 255, 0.01) !important;
+        border-radius: 18px !important;
+        padding: 1.25rem 1.35rem !important;
+        opacity: 1 !important;
+        filter: none !important;
+        box-shadow: 0 10px 30px rgba(0, 8, 24, 0.10), inset 0 1px 0 rgba(255,255,255,0.12) !important;
+        backdrop-filter: blur(8px) saturate(10%) !important;
+        -webkit-backdrop-filter: blur(8px) saturate(10%) !important;
+        isolation: isolate !important;
+    }}
 
     /* Baja únicamente el cuadro de Solución recomendada */
     .st-key-recommendation {{
@@ -1443,6 +1455,8 @@ if submitted:
     st.divider()
     st.header("Resultado del análisis")
 
+    # Se conserva la distribución original en dos columnas y el contenedor
+    # recommendation para mantener intactos su aspecto, transparencia y textura.
     left, right = st.columns([1.35, 1])
     with left:
         st.subheader(f"Escenario seleccionado: {scenario_name}")
@@ -1456,29 +1470,27 @@ if submitted:
 
     with right:
         with st.container(key="recommendation"):
-            st.subheader("Solución recomendada")
-            if solution == "SOLO ONU":
-                st.success("SOLO ONU")
-            elif solution == "ONU + ROUTER":
-                st.info("ONU + ROUTER")
-            else:
-                st.warning("RED INTERNA")
+            st.subheader("Ejemplo de mapa de calor de la señal de Wi-Fi")
+            st.success("SOLO ONU")
 
-            st.markdown("**¿Por qué se recomienda esta solución?**")
-            for reason in reasons:
-                st.write(f"- {reason}")
-
-            st.markdown("**¿Qué resuelve el equipamiento propuesto?**")
-            st.write(resolves)
-
-            st.caption(
-                "La recomendación es orientativa. La cobertura real también depende "
-                "de la ubicación de la ONU, los materiales de construcción y las "
-                "condiciones de propagación de la señal."
+            st.markdown("**¿Cómo se distribuye la señal?**")
+            st.write(
+                "La señal se origina en la ubicación de la ONU y se distribuye "
+                "por los ambientes cercanos. En las zonas abiertas y con menos "
+                "obstáculos la cobertura suele ser más intensa; a medida que "
+                "aumenta la distancia y la señal atraviesa paredes, baños, "
+                "placares o losas, puede perder intensidad. Por eso, los sectores "
+                "más alejados o separados por varios muros pueden presentar una "
+                "cobertura menor."
             )
 
-    # La sección Mesh se renderiza debajo del resultado principal, a ancho completo,
-    # para que su imagen tenga el mismo ancho que la imagen del escenario.
+            st.caption(
+                "Este mapa es un ejemplo visual de cobertura para una vivienda "
+                "con una sola ONU. La intensidad real debe comprobarse mediante "
+                "mediciones."
+            )
+
+    # La sección Mesh conserva su estructura, imagen y guía de recomendación.
     render_mesh_comparison(scenario_name)
 
     st.subheader("Datos relevados")
